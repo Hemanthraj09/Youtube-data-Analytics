@@ -1,0 +1,21 @@
+horizon,segment_type,segment,n_rows,median_ape_pct,p90_ape_pct,r2_growth
+1,Trending history,Day 1 (first appearance),51989,16.7,47.22,0.2305
+1,Trending history,Day 2+ (has prior lag),169049,0.89,6.99,0.709
+1,Current view tier,100K - 1M views,98951,1.29,14.83,0.5974
+1,Current view tier,10M+ views,4422,0.23,2.12,0.621
+1,Current view tier,1M - 10M views,33233,0.41,4.83,0.6107
+1,Current view tier,<100K views,84432,4.34,33.93,0.4863
+1,Video age,0 - 1 days old,42908,17.22,48.2,0.2528
+1,Video age,11+ days old,45928,0.25,1.41,0.6476
+1,Video age,2 - 4 days old,71705,2.87,15.11,0.4472
+1,Video age,5 - 10 days old,60497,0.87,5.85,0.6304
+3,Trending history,Day 1 (first appearance),23850,28.46,74.15,0.2231
+3,Trending history,Day 2+ (has prior lag),109453,2.72,17.91,0.7076
+3,Current view tier,100K - 1M views,60822,3.4,26.32,0.6257
+3,Current view tier,10M+ views,3734,0.97,6.42,0.6218
+3,Current view tier,1M - 10M views,24928,1.48,11.6,0.6274
+3,Current view tier,<100K views,43819,10.38,54.04,0.5033
+3,Video age,0 - 1 days old,19281,29.09,75.68,0.2687
+3,Video age,11+ days old,34301,1.08,4.58,0.7016
+3,Video age,2 - 4 days old,41722,8.06,33.91,0.5326
+3,Video age,5 - 10 days old,37999,3.12,15.12,0.6306

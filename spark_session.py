@@ -5,17 +5,22 @@ Expects a self-contained Spark environment folder (default: ~/spark-env, overrid
 with SPARK_ENV_DIR) holding:
   jre/            portable Java 17 runtime
   hadoop/bin/     winutils.exe + hadoop.dll (needed on Windows to write files)
-  data/           Parquet copy of the dataset and other Spark outputs
-Variables already set in the environment (JAVA_HOME, HADOOP_HOME) take precedence.
+  data/           Parquet copy of the dataset, models, and other Spark outputs
+Variables already set in the environment (JAVA_HOME, HADOOP_HOME,
+SPARK_DRIVER_MEMORY, SPARK_SHUFFLE_PARTITIONS) take precedence.
 """
 import os
 import sys
 from pathlib import Path
 
+PROJECT_DIR = Path(__file__).resolve().parent
 ENV_DIR = Path(os.environ.get("SPARK_ENV_DIR", Path.home() / "spark-env"))
 DATA_DIR = ENV_DIR / "data"
-RAW_CSV = Path(__file__).resolve().parent / "trending_yt_videos_113_countries.csv"
+MODELS_DIR = DATA_DIR / "models"
+ARTIFACTS_DIR = PROJECT_DIR / "artifacts"
+RAW_CSV = PROJECT_DIR / "trending_yt_videos_113_countries.csv"
 PARQUET_PATH = DATA_DIR / "trending.parquet"
+SAMPLE_CSV_PATH = PROJECT_DIR / "yt_trending_sample.csv"
 
 
 def _configure_env():
@@ -31,15 +36,44 @@ def _configure_env():
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 
 
-def get_spark(app_name, driver_memory="10g"):
+def language_col(df):
+    """Return the language column name, supporting both normalized and legacy raw Parquet."""
+    if "language" in df.columns:
+        return "language"
+    if "langauge" in df.columns:
+        return "langauge"
+    raise KeyError(f"Neither 'language' nor 'langauge' found in columns: {df.columns}")
+
+
+def base_language_expr(col_name="language"):
+    """Spark SQL expression collapsing BCP-47 regional locales (e.g. en-US -> en) to base language."""
+    from pyspark.sql import functions as F
+
+    raw = F.trim(F.coalesce(F.col(col_name), F.lit("Unknown")))
+    prefix = F.lower(F.split(raw, "-").getItem(0))
+    return (
+        F.when((raw == "") | (raw == "Unknown") | (prefix == "und"), F.lit("Unknown"))
+        .when(prefix == "fil", F.lit("tl"))
+        .when(prefix == "iw", F.lit("he"))
+        .otherwise(prefix)
+    )
+
+
+def get_spark(app_name, driver_memory=None, shuffle_partitions=None):
     _configure_env()
     from pyspark.sql import SparkSession
 
+    mem = driver_memory or os.environ.get("SPARK_DRIVER_MEMORY", "10g")
+    parts = str(shuffle_partitions or os.environ.get("SPARK_SHUFFLE_PARTITIONS", "48"))
+
+    master = os.environ.get("SPARK_MASTER", "local[*]")
     builder = (
-        SparkSession.builder.master("local[*]")
+        SparkSession.builder.master(master)
         .appName(app_name)
-        .config("spark.driver.memory", driver_memory)
-        .config("spark.sql.shuffle.partitions", "48")
+        .config("spark.driver.memory", mem)
+        .config("spark.sql.shuffle.partitions", parts)
+        .config("spark.sql.adaptive.enabled", "true")
+        .config("spark.sql.adaptive.coalescePartitions.enabled", "true")
         .config("spark.ui.showConsoleProgress", "false")
         .config("spark.local.dir", str(ENV_DIR / "tmp"))
     )

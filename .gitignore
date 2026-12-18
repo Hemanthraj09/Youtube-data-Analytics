@@ -3,13 +3,17 @@ trending_yt_videos_113_countries.csv
 trending_yt_videos_113_countries.rar
 trending_yt_videos_113_countries.zip
 
-# Keep sample and small CSV files
+# Keep sample, legacy baseline script, and compact Spark dashboard/forecast artifacts
 !yt_trending_sample.csv
-!category_stats.csv
+!archive/run_model_eval.py
+!artifacts/
+!artifacts/*.csv
+!artifacts/*.json
 
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .env
 .venv/
 venv/

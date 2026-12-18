@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-12-18T07:07:53Z",
+  "parquet_path": "C:\\Users\\heman\\spark-env\\data\\trending.parquet",
+  "total_rows": 4258851,
+  "corrupt_rows": 0,
+  "unique_videos": 380092,
+  "unique_channels": 62465,
+  "unique_countries": 113,
+  "unique_languages": 177,
+  "min_snapshot_date": "2023-10-26",
+  "max_snapshot_date": "2025-11-22",
+  "min_publish_date": "2023-09-20",
+  "max_publish_date": "2025-11-22",
+  "schema_columns": [
+    "title",
+    "channel_name",
+    "daily_rank",
+    "daily_movement",
+    "weekly_movement",
+    "snapshot_date",
+    "country",
+    "view_count",
+    "like_count",
+    "comment_count",
+    "video_id",
+    "channel_id",
+    "video_tags",
+    "language",
+    "description_len",
+    "publish_ts"
+  ],
+  "quality_checks": {
+    "zero_or_neg_views": 884,
+    "neg_views": 0,
+    "neg_likes": 0,
+    "neg_comments": 0,
+    "invalid_rank": 0,
+    "duplicate_video_day_country_keys": 0,
+    "non_zero_null_counts": {
+      "video_tags": 1362416,
+      "language": 962865
+    }
+  }
+}

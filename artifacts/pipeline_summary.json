@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-12-18T07:11:44Z",
+  "min_view_threshold": 5000,
+  "sampling_method": "video_id_cluster_stratified_by_primary_country",
+  "raw_rows": 4258851,
+  "filtered_rows": 4251801,
+  "sample_rows": 50106,
+  "sample_unique_videos": 4078,
+  "unique_videos": 377840,
+  "unique_channels": 61854,
+  "unique_countries": 113,
+  "unique_languages": 177,
+  "unique_base_languages": 140,
+  "dedup_total_views": 694913548573,
+  "median_views": 1575002.0,
+  "median_engagement": 3.3312284172415283,
+  "median_rank": 25.0,
+  "median_time_to_trend_days": 5.0,
+  "min_snapshot_date": "2023-10-26",
+  "max_snapshot_date": "2025-11-22",
+  "min_publish_date": "2023-09-20",
+  "max_publish_date": "2025-11-22"
+}
