@@ -7,15 +7,16 @@ A **Big Data Analytics** pipeline and interactive dashboard that processes **4.2
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-PySpark%204.x-orange?style=flat&logo=apachespark)
 ![Plotly](https://img.shields.io/badge/Plotly-5.19+-purple?style=flat&logo=plotly)
 
-## 🔗 Live Demo
+## 🔗 Live Demo & Walkthrough
 
-**[View Dashboard →](https://hemanthraj09-youtube-data-analytics.streamlit.app)**
+- **[Open Live Dashboard →](https://hemanthraj09-youtube-data-analytics.streamlit.app)**
+- **[Watch 1-Minute Dashboard Walkthrough (MP4) →](demo_walkthrough.mp4)**
 
 ---
 
 ## 📊 Project Overview
 
-This project processes a **5.5 GB dataset (4,258,851 trending entries · 377,840 unique videos · Oct 2023 – Nov 2025)** across 113 countries in Apache Spark, exports compact full-dataset aggregates and ML evaluation artifacts, and visualizes both exploratory analytics and Spark MLlib forecasts in Streamlit:
+This project processes a **5.5 GB dataset (4,258,851 trending entries · 380,092 unique videos · Oct 2023 – Nov 2025)** across 113 countries in Apache Spark, exports compact full-dataset aggregates and ML evaluation artifacts, and visualizes both exploratory analytics and Spark MLlib forecasts in Streamlit:
 
 - 🌍 **Geographic Insights** — Backed by exact **Full 4.26M Spark Parquet** aggregates when unfiltered (and a video-cluster-stratified interactive sample when cross-filtered), with click-to-filter choropleth, spread-normalized (`views ÷ countries reached`) and local-only median views, multi-region side-by-side comparison, and a **Global-hit share vs. Median global views** scatter demystifying why import-heavy markets show higher global view counts
 - 📊 **Content Analysis** — Exact 4.26M Spark language tables with **BCP-47 locale collapsing** (`en-US`, `en-GB`, `en-IN` → `English`, toggleable), `'Unknown'` excluded from named-language insight cards, plus exact 4.26M **Daily Rank Tier (`#1` vs. `#2–50`)** views, engagement, and time-to-trend analysis
@@ -92,6 +93,7 @@ Youtube-data-Analytics/
 │   ├── test_dashboard.py         # Mapping, BCP-47, deduplication & Streamlit AppTest suite
 │   └── test_spark_forecast.py    # PySpark causality, sentinel, step-lag & channel-history tests
 ├── archive/                      # Earlier exploratory notebooks & scikit-learn baseline
+├── demo_walkthrough.mp4          # 1-minute 1600×900 dashboard walkthrough video
 ├── BigData_pipeline.md           # End-to-end architecture, ML methodology & full benchmarks
 ├── requirements.txt              # Lean Streamlit Cloud dependencies
 ├── requirements-spark.txt        # Offline PySpark / MLlib / PyTest dependencies
